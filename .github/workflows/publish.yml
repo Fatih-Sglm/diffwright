@@ -1,6 +1,6 @@
 name: Publish
 
-# Push a tag like v0.0.2 (matching package.json "version") to publish to the VS Code Marketplace.
+# Push a tag like v0.0.1 (matching package.json "version") to publish to the VS Code Marketplace.
 on:
   push:
     tags: ['v*']
