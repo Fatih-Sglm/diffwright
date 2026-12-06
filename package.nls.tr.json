@@ -1,0 +1,20 @@
+{
+  "extension.description": "Source Control görünümünden, stage'deki diff'e göre Claude Code ile commit mesajı üretir.",
+  "command.generate.title": "Commit Mesajı Üret",
+  "command.openSettings.title": "Ayarlar",
+  "config.format": "Commit mesajı formatını anlatan talimat. Diff ile birlikte Claude'a gönderilir.",
+  "config.workItem.source": "Work item referansının nereden alınacağı.",
+  "config.workItem.source.branch": "`#diffwright.workItem.branchPattern#` ile geçerli dal adından çıkarılır.",
+  "config.workItem.source.ask": "Her seferinde sorulur (dal adından okunan değerle doldurulur).",
+  "config.workItem.source.none": "Work item kullanılmaz.",
+  "config.workItem.branchPattern": "Dal adına uygulanan düzenli ifade. 1. grup work item ID'si olarak kullanılır; grup yoksa eşleşmenin tamamı kullanılır.",
+  "config.workItem.template": "Work item ID'sinin mesajda nasıl yazılacağı. `{id}` ID ile değiştirilir, ör. `AB#{id}`.",
+  "config.rules": "Dosya bazlı talimatlar: glob deseninden talimata eşleme. Kural yalnızca değişen bir dosya glob'una uyuyorsa uygulanır, ör. `{ \"**/*.sql\": \"Tablo adını belirt\" }`.",
+  "config.prompt": "Prompt'a eklenen ek talimatlar (ör. mesaj dili).",
+  "config.maxLength": "Commit mesajının tamamı için en fazla karakter sayısı. Sınır istemiyorsanız boş bırakın.",
+  "config.model": "Claude CLI'a `--model` ile verilen model. CLI varsayılanı için boş bırakın.",
+  "config.claudePath": "Claude Code CLI çalıştırılabilir dosyasının yolu veya adı.",
+  "config.onEmptyStage": "Stage boşken ne yapılacağı.",
+  "config.onEmptyStage.warn": "Uyarı gösterir ve durur.",
+  "config.onEmptyStage.allChanges": "Bunun yerine tüm çalışma ağacı değişikliklerini kullanır."
+}

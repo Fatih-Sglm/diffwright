@@ -1,0 +1,153 @@
+{
+  "name": "diffwright",
+  "displayName": "Diffwright",
+  "description": "%extension.description%",
+  "version": "0.0.1",
+  "publisher": "FatihSglm",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Fatih-Sglm/diffwright"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "AI"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "l10n": "./l10n",
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "pnpm run compile && node out/prompt.test.js",
+    "package": "vsce package --no-dependencies",
+    "publish": "vsce publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.4.0"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "diffwright.generate",
+        "title": "%command.generate.title%",
+        "category": "Diffwright",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "diffwright.openSettings",
+        "title": "%command.openSettings.title%",
+        "category": "Diffwright",
+        "icon": "$(gear)"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "diffwright.generate",
+          "alt": "diffwright.openSettings",
+          "group": "navigation",
+          "when": "scmProvider == git"
+        },
+        {
+          "command": "diffwright.openSettings",
+          "group": "diffwright",
+          "when": "scmProvider == git"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Diffwright",
+      "properties": {
+        "diffwright.format": {
+          "type": "string",
+          "editPresentation": "multilineText",
+          "default": "Use Conventional Commits: <type>(<optional scope>): <summary>. Types: feat, fix, refactor, perf, docs, test, build, ci, chore. Summary in imperative mood, lowercase, no trailing period. Keep it short; add a brief bullet-point body only when the change touches several unrelated things. Write in English. If a work item reference is given, append it to the end of the subject line in parentheses, e.g. feat(order): add cancel endpoint (#21394).",
+          "markdownDescription": "%config.format%"
+        },
+        "diffwright.workItem.source": {
+          "type": "string",
+          "enum": [
+            "branch",
+            "ask",
+            "none"
+          ],
+          "enumDescriptions": [
+            "%config.workItem.source.branch%",
+            "%config.workItem.source.ask%",
+            "%config.workItem.source.none%"
+          ],
+          "default": "branch",
+          "markdownDescription": "%config.workItem.source%"
+        },
+        "diffwright.workItem.branchPattern": {
+          "type": "string",
+          "default": "(\\d{3,})",
+          "markdownDescription": "%config.workItem.branchPattern%"
+        },
+        "diffwright.workItem.template": {
+          "type": "string",
+          "default": "#{id}",
+          "markdownDescription": "%config.workItem.template%"
+        },
+        "diffwright.rules": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "markdownDescription": "%config.rules%"
+        },
+        "diffwright.prompt": {
+          "type": "string",
+          "editPresentation": "multilineText",
+          "default": "",
+          "markdownDescription": "%config.prompt%"
+        },
+        "diffwright.maxLength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null,
+          "minimum": 1,
+          "markdownDescription": "%config.maxLength%"
+        },
+        "diffwright.model": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.model%"
+        },
+        "diffwright.claudePath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "claude",
+          "markdownDescription": "%config.claudePath%"
+        },
+        "diffwright.onEmptyStage": {
+          "type": "string",
+          "enum": [
+            "warn",
+            "allChanges"
+          ],
+          "enumDescriptions": [
+            "%config.onEmptyStage.warn%",
+            "%config.onEmptyStage.allChanges%"
+          ],
+          "default": "warn",
+          "markdownDescription": "%config.onEmptyStage%"
+        }
+      }
+    }
+  },
+  "packageManager": "pnpm@10.34.5"
+}

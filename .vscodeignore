@@ -1,0 +1,12 @@
+src/**
+out/**/*.test.js
+docs/**
+.user/**
+tsconfig.json
+**/*.map
+node_modules/**
+.superpowers/**
+.gitignore
+pnpm-lock.yaml
+*.vsix
+.github/**

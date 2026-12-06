@@ -1,0 +1,20 @@
+{
+  "extension.description": "Generate a commit message from your staged diff with Claude Code, right from the Source Control view.",
+  "command.generate.title": "Generate Commit Message",
+  "command.openSettings.title": "Settings",
+  "config.format": "Instructions describing the commit message format. Sent to Claude with the diff.",
+  "config.workItem.source": "Where the work item reference comes from.",
+  "config.workItem.source.branch": "Extract it from the current branch name using `#diffwright.workItem.branchPattern#`.",
+  "config.workItem.source.ask": "Ask each time (prefilled from the branch name).",
+  "config.workItem.source.none": "Do not use a work item.",
+  "config.workItem.branchPattern": "Regular expression applied to the branch name. Group 1 is used as the work item id, or the whole match if there is no group.",
+  "config.workItem.template": "How the work item id is written in the message. `{id}` is replaced with the id, e.g. `AB#{id}`.",
+  "config.rules": "Per-file instructions: a glob pattern mapped to an instruction. A rule is applied only when a changed file matches its glob, e.g. `{ \"**/*.sql\": \"Mention the table name\" }`.",
+  "config.prompt": "Extra instructions appended to the prompt (for example the message language).",
+  "config.maxLength": "Maximum length of the whole commit message in characters. Leave empty for no limit.",
+  "config.model": "Model passed to the Claude CLI with `--model`. Leave empty to use the CLI default.",
+  "config.claudePath": "Path or name of the Claude Code CLI executable.",
+  "config.onEmptyStage": "What to do when nothing is staged.",
+  "config.onEmptyStage.warn": "Show a warning and stop.",
+  "config.onEmptyStage.allChanges": "Use all working tree changes instead."
+}
